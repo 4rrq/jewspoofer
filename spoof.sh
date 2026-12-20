@@ -9,7 +9,7 @@ dry=0
 for arg in "$@"; do [[ $arg == "--dry-run" ]] && dry=1; done
 [[ -n $pfx ]] || { echo "usage: sudo $0 <wine-prefix> [interface] [--dry-run]" >&2; exit 1; }
 [[ -d $pfx ]] || { echo "[!] prefix not found at $pfx" >&2; exit 1; }
-[[ $(id -u) -eq 0 ]] || { echo "[!] run as root (sudo)" >&2; exit 1; }
+[[ $dry -eq 1 ]] || [[ $(id -u) -eq 0 ]] || { echo "[!] run as root (sudo)" >&2; exit 1; }
 
 cat <<'ART'
 
